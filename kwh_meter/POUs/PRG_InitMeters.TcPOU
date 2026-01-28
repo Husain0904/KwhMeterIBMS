@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.14">
+  <POU Name="PRG_InitMeters" Id="{1a137dec-565e-4fca-8814-f735ca0ef792}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM PRG_InitMeters
+VAR
+    bInitDone : BOOL := FALSE;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+IF NOT bInitDone THEN
+    (* Number of active meters *)
+    GVL.g_iKwhMeterCount := 2;
+
+    (* Assign device IDs *)
+    GVL.g_aKwhMeters[1].DeviceId := '10C';
+    GVL.g_aKwhMeters[2].DeviceId := '10D';
+
+    bInitDone := TRUE;
+END_IF]]></ST>
+    </Implementation>
+    <LineIds Name="PRG_InitMeters">
+      <LineId Id="9" Count="9" />
+      <LineId Id="5" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

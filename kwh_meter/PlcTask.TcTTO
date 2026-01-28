@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.14">
+  <Task Name="PlcTask" Id="{21523189-a26b-4a0f-9bff-c1e0200a6554}">
+    <!--CycleTime in micro seconds.-->
+    <CycleTime>10000</CycleTime>
+    <Priority>20</Priority>
+    <PouCall>
+      <Name>MAIN</Name>
+    </PouCall>
+    <PouCall>
+      <Name>PRG_InitMeters</Name>
+    </PouCall>
+    <PouCall>
+      <Name>PRG_ProcessMeters</Name>
+    </PouCall>
+    <TaskFBGuid>{526b0e84-fd38-47fb-b0d1-690656792249}</TaskFBGuid>
+    <Fb_init>{0c11c775-aa7b-45dd-bd91-bd4017283a54}</Fb_init>
+    <Fb_exit>{ffa7e8bf-af78-4e82-bc46-6e851fb7320d}</Fb_exit>
+    <CycleUpdate>{2bcfbf72-5e8f-4d0c-99d4-10485d23c78c}</CycleUpdate>
+    <PostCycleUpdate>{821160ff-1ab4-4e21-9849-200d1a684bbe}</PostCycleUpdate>
+  </Task>
+</TcPlcObject>

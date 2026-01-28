@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.14">
+  <GVL Name="GVL" Id="{78a52710-dfea-462c-b31f-b5a2e5c616e6}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL CONSTANT
+    (* Maximum supported kWh meters *)
+    c_iMaxKwhMeters : UINT := 5;   // change to 100 later when system grows
+END_VAR
+
+
+VAR_GLOBAL
+    (* Number of currently active devices *)
+    g_iKwhMeterCount : UINT := 2;  // e.g., 10C = index 1, 10D = index 2
+
+
+    (* ================================ *)
+    (*   REALTIME DATA (from Node-RED)  *)
+    (* ================================ *)
+    g_aKwhMeters : ARRAY[1..c_iMaxKwhMeters] OF ST_KwhMeterRealtime;
+
+
+    (* ================================ *)
+    (*   TODAY TREND (Active Power)     *)
+    (*   24 values for each device      *)
+    (* ================================ *)
+    //g_aTodayTrend : ARRAY[1..c_iMaxKwhMeters] OF ST_TodayTrend;
+	//g_aTodayTrendXY : ARRAY[0..0] OF ARRAY[0..23] OF ST_ChartPoint;
+	
+	g_aTodayChart : ARRAY [1..1, 0..23] OF ST_ChartPoint;
+	g_aTodayChart2 : ARRAY [1..1, 0..23] OF ST_ChartPoint;
+	g_aMonthlyChart : ARRAY [1..1, 0..30] OF ST_ChartPoint;
+	g_aMonthlyChart2 : ARRAY [1..1, 0..30] OF ST_ChartPoint;
+	g_aYearlyChart : ARRAY [1..1, 0..11] OF ST_ChartPoint;
+	g_aYearlyChart2 : ARRAY [1..1, 0..11] OF ST_ChartPoint; 
+	g_nCurrentMonth : INT := 12;
+    g_nCurrentHour : INT := 23;
+	g_nCurrentDay : INT := 31;
+	
+	g_aKwhMonthlyTotal : ARRAY[1..c_iMaxKwhMeters] OF ST_KwhMonthlyTotal;
+	g_aKwhTodayTotal : ARRAY[1..c_iMaxKwhMeters] OF ST_KwhTodayTotal;
+	g_aKwhYearlyTotal : ARRAY[1..c_iMaxKwhMeters] OF ST_KwhYearlyTotal;
+END_VAR
+]]></Declaration>
+  </GVL>
+</TcPlcObject>

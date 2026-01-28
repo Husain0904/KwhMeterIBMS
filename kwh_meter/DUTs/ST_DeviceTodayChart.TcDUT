@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.14">
+  <DUT Name="ST_DeviceTodayChart" Id="{6554dc26-72c7-4606-9c7e-c6a4ac421b5d}">
+    <Declaration><![CDATA[TYPE ST_DeviceTodayChart :
+STRUCT
+    aPoints : ARRAY [0..23] OF ST_ChartPoint;
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

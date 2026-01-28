@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.14">
+  <DUT Name="ST_KwhMeterRealtime" Id="{d32b49a5-71f8-4a0a-8b77-101d19f247b9}">
+    <Declaration><![CDATA[TYPE ST_KwhMeterRealtime :
+STRUCT
+    (* Identification — PLC-owned, NOT written by Node-RED *)
+    DeviceId    : STRING(10);   (* Example: '10C', '10D' *)
+
+    (* Real-time electrical measurements *)
+    Voltage     : REAL;         (* V *)
+    Current     : REAL;         (* A *)
+    Frequency   : REAL;         (* Hz *)
+    ActivePower : REAL;         (* kW *)
+    TotalEnergy : LREAL;        (* kWh - cumulative *)
+	WBP : LREAL;
+	LWBP : LREAL;
+
+    (* Optional update info *)
+    Timestamp   : DT;           (* PLC or Node-RED timestamp *)
+    Valid       : BOOL;         (* Set TRUE by Node-RED after writing all fields *)
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

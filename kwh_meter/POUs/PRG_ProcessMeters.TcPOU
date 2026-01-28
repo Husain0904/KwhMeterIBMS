@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.14">
+  <POU Name="PRG_ProcessMeters" Id="{d702d64b-a20f-4f50-b587-17e2bdbbe758}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM PRG_ProcessMeters
+VAR
+    i           : UINT;
+    fbLocalTime : FB_LocalSystemTime;
+
+    stTime      : TIMESTRUCT;
+    dtNow       : DT;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[(* Enable and execute FB *)
+fbLocalTime.bEnable := TRUE;
+fbLocalTime();
+
+(* Make a local copy *)
+stTime := fbLocalTime.systemTime;
+
+(* Remove milliseconds to avoid rounding issues *)
+stTime.wMilliseconds := 0;
+
+(* Convert TIMESTRUCT → DT *)
+dtNow := SYSTEMTIME_TO_DT(stTime);
+
+FOR i := 1 TO GVL.g_iKwhMeterCount DO
+    IF GVL.g_aKwhMeters[i].Valid THEN
+
+        (* Assign timestamp *)
+        GVL.g_aKwhMeters[i].Timestamp := dtNow;
+
+        (* Reset flag *)
+        GVL.g_aKwhMeters[i].Valid := FALSE;
+
+    END_IF
+END_FOR]]></ST>
+    </Implementation>
+    <LineIds Name="PRG_ProcessMeters">
+      <LineId Id="190" Count="22" />
+      <LineId Id="5" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

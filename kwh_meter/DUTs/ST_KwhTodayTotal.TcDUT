@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.14">
+  <DUT Name="ST_KwhTodayTotal" Id="{3fa759c6-dcbb-40fb-a63f-09d2c5bd8eb6}">
+    <Declaration><![CDATA[TYPE ST_KwhTodayTotal :
+STRUCT
+	DailyEnergy : LREAL;
+	IKE_GBCI : LREAL;
+	Ten_Hour_LWBP : LREAL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

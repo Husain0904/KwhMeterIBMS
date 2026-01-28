@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.14">
+  <DUT Name="ST_ChartPoint" Id="{495ce6f4-1aae-4e72-b4bb-4beedcac704d}">
+    <Declaration><![CDATA[TYPE ST_ChartPoint :
+STRUCT
+    x : LREAL;   // hour value
+    y : LREAL;   // actual power value
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

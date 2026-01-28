@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.14">
+  <DUT Name="ST_KwhMonthlyTotal" Id="{e8029a4e-7800-4ae3-afcf-d729e6b72e75}">
+    <Declaration><![CDATA[TYPE ST_KwhMonthlyTotal :
+STRUCT
+    LWBP : LREAL;   // total LWBP for current month
+    WBP  : LREAL;   // total WBP for current month
+	TotalActiveEnergy : LREAL;  // Total Active Energy (kWh) for current month
+	LWBP_Rate : LREAL := 1035.78;
+	WBP_Rate : LREAL := 1553.67;
+	LWBP_Bill : LREAL;
+	WBP_Bill : LREAL;
+	IKE_Area : LREAL := 48845;
+	IKE : LREAL;
+	IKE_Performance : LREAL;
+	IKE_Baseline_Performance : LREAL;
+	TotalMonthlyBill : LREAL;
+	IKE_Baseline : LREAL;
+	IKE_GBCI : LREAL;
+	Ten_Hour_LWBP : LREAL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>
